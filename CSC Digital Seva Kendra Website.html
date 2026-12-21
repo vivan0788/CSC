@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Seva | CSC Digital Seva Kendra - Your Local Digital Service Centre</title>
+  <meta name="description" content="Authorized CSC Digital Seva Kendra providing Aadhaar, PAN Card, Ration Card, Banking/AEPS, Bill Payments, Certificates, PM Kisan & all online government services." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cscBlue: '#0B2E59',
+            cscBlueLight: '#144272',
+            cscSaffron: '#F97316',
+            cscGreen: '#15803D',
+            cscBg: '#F8FAFC',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth view transitions */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-cscBg text-slate-800 flex flex-col min-h-screen antialiased">
+
+  <!-- Top Tricolor Accent Bar -->
+  <div class="h-1.5 w-full flex">
+    <div class="flex-1 bg-orange-500"></div>
+    <div class="flex-1 bg-white"></div>
+    <div class="flex-1 bg-green-600"></div>
+  </div>
+
+  <!-- Top Utility Info Bar -->
+  <div class="bg-cscBlue text-blue-100 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 sm:gap-4">
+      <div class="flex items-center gap-4 flex-wrap justify-center">
+        <span>🕒 Timing: 9:00 AM - 7:00 PM (Mon - Sat)</span>
+        <span class="hidden sm:inline">|</span>
+        <span>📞 Helpdesk: +91 98765 43210</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1 bg-green-600/20 text-green-300 border border-green-500/30 px-2.5 py-0.5 rounded-full text-xs font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Digital India Initiative
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo & Brand Name -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <!-- Inline SVG CSC-style Logo -->
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cscBlue to-blue-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="24" stroke="#F97316" stroke-width="4" stroke-dasharray="36 12" />
+              <circle cx="32" cy="32" r="16" stroke="#22C55E" stroke-width="3.5" />
+              <path d="M25 32L30 37L40 27" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-cscBlue leading-tight tracking-tight">
+              Jan Seva Kendra
+            </h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-orange-600 uppercase tracking-wider">
+              CSC Digital Seva Kendra
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-cscBlue bg-blue-50 transition">
+            Home
+          </button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-cscBlue hover:bg-slate-100 transition">
+            Services
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-cscBlue hover:bg-slate-100 transition">
+            About Us
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-cscBlue hover:bg-slate-100 transition">
+            Contact Us
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-cscBlue bg-blue-50">
+        Home
+      </button>
+      <button onclick="navigateTo('services'); toggleMobileMenu();" data-nav="services" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        Services
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        About Us
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu();" data-nav="contact" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+        Contact Us
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <!-- ==================== PAGE 1: HOME (MAIN PAGE) ==================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Section -->
+      <div class="bg-gradient-to-br from-cscBlue via-blue-900 to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-orange-300">
+                <span>🇮🇳</span> Authorized Common Service Centre (CSC)
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                Your Local <span class="text-orange-400">Digital Seva Kendra</span>
+              </h2>
+              <p class="text-blue-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Access all government and digital services under one roof! Get fast and reliable assistance for Aadhaar updates, PAN Cards, Ration Cards, Banking (AEPS), Utility Bills, and Official Certificates.
+              </p>
+              <div class="flex flex-wrap gap-4 pt-2">
+                <button onclick="navigateTo('services')" class="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-lg shadow-orange-500/25 transition flex items-center gap-2">
+                  Explore Services
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+                <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/25 transition">
+                  Contact Us
+                </button>
+              </div>
+              <!-- Quick Trust Stats -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+                <div>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-green-400">100%</p>
+                  <p class="text-xs text-blue-200">Verified Process</p>
+                </div>
+                <div>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-orange-400">50+</p>
+                  <p class="text-xs text-blue-200">Online Services</p>
+                </div>
+                <div>
+                  <p class="text-2xl sm:text-3xl font-extrabold text-white">Fast</p>
+                  <p class="text-xs text-blue-200">Same-Day Support</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Photo (photo.png) -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-slate-800">
+                <img
+                  src="photo.png"
+                  alt="CSC Digital Seva Kendra"
+                  class="w-full h-72 sm:h-80 lg:h-96 object-cover"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x600/0B2E59/FFFFFF?text=CSC+Digital+Seva+Kendra%0A(photo.png+Placeholder)';"
+                />
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-4">
+                  <p class="text-sm font-bold text-white">Jan Seva / CSC Digital Seva Kendra</p>
+                  <p class="text-xs text-slate-300">Digital India • Assisting Every Citizen</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Services Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-orange-600 font-bold text-xs uppercase tracking-wider">Our Core Offerings</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-cscBlue mt-1">Key Digital & Government Services</h3>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Apply easily for all essential government schemes and online services.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Service Card 1 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-cscBlue flex items-center justify-center text-2xl mb-4">🪪</div>
+            <h4 class="font-bold text-slate-900 text-lg">Aadhaar Services</h4>
+            <p class="text-sm text-slate-600 mt-1">Aadhaar print, PVC card order, address/document update guidance, and linking.</p>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4">💳</div>
+            <h4 class="font-bold text-slate-900 text-lg">PAN Card</h4>
+            <p class="text-sm text-slate-600 mt-1">New PAN card application, corrections in existing PAN, and Aadhaar-PAN linking.</p>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-green-50 text-green-700 flex items-center justify-center text-2xl mb-4">🌾</div>
+            <h4 class="font-bold text-slate-900 text-lg">Ration Card & PM Kisan</h4>
+            <p class="text-sm text-slate-600 mt-1">Ration card application, member addition, PM Kisan e-KYC, and status check services.</p>
+          </div>
+
+          <!-- Service Card 4 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-4">🏦</div>
+            <h4 class="font-bold text-slate-900 text-lg">Banking / AEPS</h4>
+            <p class="text-sm text-slate-600 mt-1">Aadhaar-enabled cash withdrawal, balance enquiry, and domestic money transfer.</p>
+          </div>
+
+          <!-- Service Card 5 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-4">💡</div>
+            <h4 class="font-bold text-slate-900 text-lg">Bill Payments & Recharge</h4>
+            <p class="text-sm text-slate-600 mt-1">Electricity bills, water bills, mobile/DTH recharges, and FASTag payments.</p>
+          </div>
+
+          <!-- Service Card 6 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center text-2xl mb-4">📜</div>
+            <h4 class="font-bold text-slate-900 text-lg">Official Certificates</h4>
+            <p class="text-sm text-slate-600 mt-1">Online applications for Caste, Income, Domicile, Birth, and Death certificates.</p>
+          </div>
+
+          <!-- Service Card 7 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center text-2xl mb-4">🗳️</div>
+            <h4 class="font-bold text-slate-900 text-lg">Passport & Voter ID</h4>
+            <p class="text-sm text-slate-600 mt-1">New Voter ID registration, corrections, and Passport online appointment booking.</p>
+          </div>
+
+          <!-- Service Card 8 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-cscBlue/30 transition">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-4">🏥</div>
+            <h4 class="font-bold text-slate-900 text-lg">Ayushman & Insurance</h4>
+            <p class="text-sm text-slate-600 mt-1">Ayushman Bharat Health Card, vehicle insurance, and government insurance schemes.</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <button onclick="navigateTo('services')" class="px-6 py-3 rounded-xl bg-cscBlue hover:bg-cscBlueLight text-white font-semibold shadow transition">
+            View All Services & Documents Needed →
+          </button>
+        </div>
+      </div>
+
+      <!-- Why Choose Us Section -->
+      <div class="bg-white border-y border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-cscBlue">Why Choose Us?</h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">Your trust and our commitment to quality define our service.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-3xl mb-3">⚡</div>
+              <h4 class="font-bold text-cscBlue text-lg">Fast Service</h4>
+              <p class="text-sm text-slate-600 mt-1">High-speed internet and experienced staff ensure quick turnaround times.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-3xl mb-3">🛡️</div>
+              <h4 class="font-bold text-cscBlue text-lg">Government Authorized</h4>
+              <p class="text-sm text-slate-600 mt-1">Officially authorized CSC Digital Seva Kendra—100% secure and genuine.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-3xl mb-3">🤝</div>
+              <h4 class="font-bold text-cscBlue text-lg">Reliable Support</h4>
+              <p class="text-sm text-slate-600 mt-1">Complete guidance from filling out forms to tracking your application status.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-3xl mb-3">₹</div>
+              <h4 class="font-bold text-cscBlue text-lg">Transparent Fees</h4>
+              <p class="text-sm text-slate-600 mt-1">Standard government-prescribed fees with an official receipt for every payment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <section id="page-services" class="page-section">
+      <div class="bg-cscBlue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-3xl font-extrabold">All Services</h2>
+          <p class="text-blue-200 mt-2">Browse our services and check the required documents before visiting.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Search bar -->
+        <div class="mb-8 max-w-md">
+          <input
+            type="text"
+            id="service-search"
+            oninput="filterServices()"
+            placeholder="Search service (e.g., PAN, Aadhaar, Ration)..."
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 shadow-sm focus:ring-2 focus:ring-cscBlue focus:border-cscBlue outline-none bg-white"
+          />
+        </div>
+
+        <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="aadhaar card update print pvc">
+            <h3 class="text-lg font-bold text-cscBlue">Aadhaar Card Services</h3>
+            <p class="text-sm text-slate-600 mt-1">Aadhaar download, PVC card order, and mobile/address update guidance.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Old Aadhaar Card, Address Proof, Registered Mobile
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="pan card new correction">
+            <h3 class="text-lg font-bold text-cscBlue">PAN Card (NSDL / UTI)</h3>
+            <p class="text-sm text-slate-600 mt-1">Apply for a new PAN card or request name/DOB corrections.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Aadhaar Card, 2 Passport Photos, Signature
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="caste income domicile certificate">
+            <h3 class="text-lg font-bold text-cscBlue">Caste, Income & Domicile Certificates</h3>
+            <p class="text-sm text-slate-600 mt-1">Online applications for official Caste, Income, and Domicile certificates.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Aadhaar, Ration Card, Photo, Self-Declaration Form
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="ration card pm kisan ekyc">
+            <h3 class="text-lg font-bold text-cscBlue">Ration Card & PM Kisan</h3>
+            <p class="text-sm text-slate-600 mt-1">Online Ration Card services, PM Kisan e-KYC, and new farmer registrations.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Aadhaar, Bank Passbook, Land Record (for Kisan)
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="banking aeps money transfer cash withdrawal">
+            <h3 class="text-lg font-bold text-cscBlue">Banking / AEPS & Money Transfer</h3>
+            <p class="text-sm text-slate-600 mt-1">Biometric cash withdrawal and instant money transfers to any bank.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Aadhaar Number & Bank Name
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="bill payment electricity recharge fastag">
+            <h3 class="text-lg font-bold text-cscBlue">Utility Bills & Online Payments</h3>
+            <p class="text-sm text-slate-600 mt-1">Electricity bills, water bills, gas booking, mobile recharges, and FASTag.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Account ID / Consumer Number
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="passport voter id card">
+            <h3 class="text-lg font-bold text-cscBlue">Passport & Voter ID</h3>
+            <p class="text-sm text-slate-600 mt-1">New Voter ID registration, corrections, and Passport appointment booking.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Aadhaar, 10th Marksheet (for Passport), Photo
+            </div>
+          </div>
+          <div class="service-item bg-white rounded-2xl p-6 shadow-sm border border-slate-200" data-name="ticket booking train flight bus insurance ayushman">
+            <h3 class="text-lg font-bold text-cscBlue">Train Tickets, Ayushman & Insurance</h3>
+            <p class="text-sm text-slate-600 mt-1">IRCTC train/bus tickets, Ayushman cards, and two/four-wheeler insurance.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <strong class="text-slate-700">Docs:</strong> Passenger Details / Vehicle RC & Old Policy
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT US ==================== -->
+    <section id="page-about" class="page-section">
+      <div class="bg-cscBlue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-3xl font-extrabold">About Us</h2>
+          <p class="text-blue-200 mt-2">Bringing the vision of Digital India to every village and household.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-8 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="text-2xl font-bold text-cscBlue">Our Mission</h3>
+            <p class="text-slate-600 leading-relaxed">
+              The primary mission of <strong>Jan Seva / CSC Digital Seva Kendra</strong> is to provide all government (G2C) and business (B2C) digital services to rural and urban citizens conveniently within their own locality.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              As part of the Digital India initiative, we are committed to saving citizens time and money by delivering accurate, secure, and transparent digital assistance.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+              <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+                <p class="text-xs font-bold text-cscBlue uppercase">Working Hours</p>
+                <p class="text-slate-800 font-semibold mt-1">9:00 AM - 7:00 PM</p>
+                <p class="text-xs text-slate-600">Monday to Saturday (Sunday Closed)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-green-50 border border-green-100">
+                <p class="text-xs font-bold text-green-800 uppercase">Service Standard</p>
+                <p class="text-slate-800 font-semibold mt-1">100% Authorized CSC</p>
+                <p class="text-xs text-slate-600">Proper Receipt & Fast Support</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operator Details Card -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+            <h3 class="text-xl font-bold text-cscBlue mb-4">VLE / Operator Details</h3>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-full bg-cscBlue text-white flex items-center justify-center text-2xl font-bold shadow">
+                JS
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-slate-900">Your Name (VLE Operator)</h4>
+                <p class="text-sm text-orange-600 font-medium">Authorized CSC Centre Operator</p>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex justify-between border-b border-slate-100 pb-2">
+                <span class="font-semibold text-slate-800">CSC ID:</span>
+                <span>[Enter Your CSC ID Here]</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-2">
+                <span class="font-semibold text-slate-800">Centre Name:</span>
+                <span>Jan Seva Digital Kendra</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-2">
+                <span class="font-semibold text-slate-800">Location:</span>
+                <span>Main Market, Your Town/Village</span>
+              </li>
+              <li class="flex justify-between">
+                <span class="font-semibold text-slate-800">Contact:</span>
+                <span>+91 98765 43210</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT US (FORMSPREE) ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="bg-cscBlue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-3xl font-extrabold">Contact Us</h2>
+          <p class="text-blue-200 mt-2">Fill out the form below or call us directly for any service or assistance.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Contact Form (Formspree) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+            <h3 class="text-2xl font-bold text-cscBlue mb-2">Send a Message</h3>
+            <p class="text-sm text-slate-600 mb-6">We will get back to you as soon as possible.</p>
+
+            <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                  <input type="text" id="name" name="name" required placeholder="e.g., Rahul Kumar"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-cscBlue focus:border-cscBlue outline-none" />
+                </div>
+                <div>
+                  <label for="contact" class="block text-sm font-semibold text-slate-700 mb-1.5">Phone / Email *</label>
+                  <input type="text" id="contact" name="phone_or_email" required placeholder="e.g., +91 98765 43210"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-cscBlue focus:border-cscBlue outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="service" class="block text-sm font-semibold text-slate-700 mb-1.5">Service Required</label>
+                <select id="service" name="service"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-cscBlue focus:border-cscBlue outline-none">
+                  <option value="Aadhaar Services">Aadhaar Services</option>
+                  <option value="PAN Card">PAN Card (New / Correction)</option>
+                  <option value="Ration Card / PM Kisan">Ration Card / PM Kisan</option>
+                  <option value="Banking / AEPS">Banking / AEPS</option>
+                  <option value="Certificates (Caste/Income/Domicile)">Certificates (Caste / Income / Domicile)</option>
+                  <option value="Bill Payment / Recharge">Bill Payment / Recharge</option>
+                  <option value="Passport / Voter ID">Passport / Voter ID</option>
+                  <option value="Other">Other Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5">Message *</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Write your inquiry or requirement here..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-cscBlue focus:border-cscBlue outline-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-md transition">
+                Submit Message →
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info Sidebar -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+              <h3 class="text-xl font-bold text-cscBlue">Centre Address & Info</h3>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-blue-50 text-cscBlue flex items-center justify-center text-xl shrink-0">📍</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Address</p>
+                  <p class="text-sm text-slate-600">Shop No. 1, Main Market Road,<br />Your Village / Town, District, State - PIN Code</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-green-50 text-green-700 flex items-center justify-center text-xl shrink-0">📞</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Phone / WhatsApp</p>
+                  <p class="text-sm text-slate-600">+91 98765 43210</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-xl shrink-0">✉️</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Email Address</p>
+                  <p class="text-sm text-slate-600">contact@yourcscwebsite.com</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xl shrink-0">🕒</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Opening Hours</p>
+                  <p class="text-sm text-slate-600">Mon - Sat: 9:00 AM to 7:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 mt-auto border-t-4 border-orange-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Brand & Disclaimer -->
+        <div class="space-y-3">
+          <h3 class="text-white text-lg font-extrabold">Jan Seva / CSC Digital Seva Kendra</h3>
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <h3 class="text-white text-lg font-extrabold">Jan Seva / CSC Digital Seva Kendra</h3>
+          <p class="text-xs leading-relaxed text-slate-400">
+            Authorized Common Service Centre (CSC) providing government & digital services under the Digital India initiative.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-orange-400 transition">Home</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-orange-400 transition">All Services</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-orange-400 transition">About Us</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-orange-400 transition">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="text-white font-bold mb-3">Contact Info</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>📍 Shop No. 1, Main Market Road, India</li>
+            <li>📞 +91 98765 43210</li>
+            <li>✉️ contact@yourcscwebsite.com</li>
+            <li>🕒 9:00 AM - 7:00 PM (Mon - Sat)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+        © 2026 Jan Seva / CSC Digital Seva Kendra. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive SPA Navigation & Utilities Script -->
+  <script>
+    /**
+     * Switch between pages smoothly (SPA style)
+     */
+    function navigateTo(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show selected page
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update active nav button styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === pageId;
+        if (isMatch) {
+          btn.classList.add('bg-blue-50', 'text-cscBlue');
+          btn.classList.remove('text-slate-600', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-blue-50', 'text-cscBlue');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      // Update URL hash & scroll to top
+      history.replaceState(null, null, '#' + pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Toggle Mobile Hamburger Menu
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    /**
+     * Filter Services on Services Page
+     */
+    function filterServices() {
+      const query = document.getElementById('service-search').value.toLowerCase().trim();
+      document.querySelectorAll('.service-item').forEach(card => {
+        const text = (card.getAttribute('data-name') + ' ' + card.innerText).toLowerCase();
+        card.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    // Load correct page from URL hash on initial load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      const validPages = ['home', 'services', 'about', 'contact'];
+      if (validPages.includes(hash)) {
+        navigateTo(hash);
+      }
+    });
+  </script>
+</body>
+</html>
